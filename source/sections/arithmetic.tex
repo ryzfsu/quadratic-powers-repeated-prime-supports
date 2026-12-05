@@ -1,0 +1,104 @@
+\section{Power sums and prime divisors}\label{sec:arithmetic}
+In the algebra \(R\), both roots are units because \(\alpha \beta=e\).
+Consequently \(z=\alpha/\beta\), \(z^{-1}=\beta/\alpha\), and \(z+z^{-1}=t^2/e-2=x\).
+The recurrence for \(C_n\) gives
+\[
+ C_n(x)=z^n+z^{-n},\qquad 2+C_n(x)=(\alpha^n+\beta^n)^2/e^n .
+\]
+Both equalities include \(n=0\). They prove the two identities in
+Theorem~\ref{thm:main} (\lean{LSE.traceDiscriminant_of_pair},
+\lean{LSE.powerInvariant_pair}). If \(C_j(x)=2\) at a positive index,
+then \((z^j-1)^2=0\). Reducedness gives \(z^j=1\). Thus \(C_j(x)\ne2\)
+for \(j>0\). It also excludes a zero power sum, since \(z^j=-1\) implies
+\(z^{2j}=1\). Hence later calculations use rational coordinates only.
+
+\begin{lemma}\label{lem:rank}
+At each \(i,j\ge1\),
+\[
+ D_{\gcd(i,j)}=D_i\cap D_j.
+\]
+In particular \(i\mid j\) implies \(D_i\subseteq D_j\), and the least
+index in a fiber divides all its members.
+\end{lemma}
+\begin{proof}
+Write \(x=a_0/b_0\) in lowest terms with \(b_0>0\). The polynomial
+\(C_n\) is monic integral of degree \(n\) for \(n\ge1\). Hence
+\(C_n(x)\) has denominator \(b_0^n\). A prime dividing \(b_0\) never
+divides the reduced numerator of \((2-C_n(x))/4\).
+For an odd prime \(\ell\nmid b_0\), choose a root \(r\) of
+\(X^2-xX+1\) over \(\overline{\mathbb F}_\ell\).
+Then \(r\in\mathbb F_{\ell^2}^{\times}\), and \(C_n(x)=2\pmod\ell\)
+exactly when \((r^n-1)^2=0\). These indices are the multiples of
+the finite order of \(r\).
+
+When \(b_0\) is odd, the prime 2 occurs exactly when \(C_n(x)=2\bmod8\).
+The residue of \(x\) determines a rank \(r_2\) as follows:
+\[
+\begin{array}{c|rrrrrrrr}
+x\bmod 8&0&1&2&3&4&5&6&7\\ \hline
+r_2&4&6&1&3&4&6&2&3 .
+\end{array}
+\]
+For each entry, start the recurrence at \(2,x\). It returns to the
+same ordered pair after 24 steps. In these steps \(C_n(x)=2\) at
+exactly the multiples of the displayed rank
+(\lean{LSE.tracePolynomial_dyadic_rank}, \lean{LSE.traceSupport_two_iff}).
+Each prime therefore occurs at the multiples of one rank or at no
+positive index. Intersecting two supports gives the assertion. Taking
+the gcd with the least index in a fiber gives the final divisibility
+(\lean{LSE.traceSupport_rank}, \lean{LSE.traceSupport_gcd}, \lean{LSE.traceSupport_min_dvd}).
+\end{proof}
+
+For \(g\ge1\), starting with \(w_g=A/B\) replaces \(x\) by \(C_g(x)\), since
+\(C_j(C_g(x))=C_{jg}(x)\). The denominator at \(g\) is \(|B_1|^g\)
+(\lean{LSE.tracePolynomial_comp}, \lean{LSE.tracePolynomial_den}).
+We call \((A_g,B_g)\) the coordinates at \(g\).
+Normalize two algebraic numbers \(\lambda,\mu\) by \(\lambda+\mu=\sqrt A,\ \lambda \mu=B\).
+Their quotient and its inverse have sum \(A/B-2\).
+Write \(M=A-4B\). Here \(A>0\), and \(M=0\) would give \(C_g(x)=2\).
+Thus \((\lambda+\mu)^2=A\) and \((\lambda-\mu)^2=M\) are both nonzero,
+so \(\lambda^2\ne\mu^2\).
+Let \(n\ge1\). For odd \(n\) set \(L_n=(\lambda^n-\mu^n)/(\lambda-\mu)\).
+At even \(n\) divide by \(\lambda^2-\mu^2\) instead. Symmetry and parity
+give \(L_n\in\Z\), and
+\begin{equation}\label{eq:lehmer}
+ -4B^n\delta_{gn}=
+ \begin{cases}M L_n^2&n\text{ odd},\\ A M L_n^2&n\text{ even}.\end{cases}
+\end{equation}
+At any prime above a divisor of \(B\), one root vanishes modulo that
+prime and the other is a unit. Thus \(B\) is coprime to these numerators.
+
+\begin{lemma}\label{lem:steps}
+At \(w_g=A/B\), doubling preserves \(D_g\) exactly when \(A=1,2,4\).
+Tripling preserves \(D_g\) exactly when \(|A-B|=3^l\) or \(2\cdot3^l\)
+for \(l\ge0\). For any prime \(p=2m+1\ge5\),
+\[
+ D_{gp}=D_g\quad\Longleftrightarrow\quad |L_p(A,B)|\in\{1,p\}.
+\]
+\end{lemma}
+\begin{proof}
+Doubling contributes \(A\) to \eqref{eq:lehmer}. Each odd prime dividing
+\(A\) is coprime to \(M\). If \(A=2^\nu\), then for \(\nu=1,2,\nu\ge3\)
+the valuation of \(M\) at two is respectively one, at least three,
+or two. Cancellation of 4 makes the last case fail. The case \(A=1\)
+passes. At three the added factor is \((A-B)^2\). If \(A=B\), then
+\(C_g(x)=-1\), giving \(C_{3g}(x)=C_3(-1)=2\), contrary to infinite order.
+Any odd prime
+dividing \(A-B\) and \(M\) equals 3, and \(3\mid A-B\) implies \(3\mid M\).
+When \(A-B\) is even, \(M\) is odd, so 2 enters exactly if \(4\mid A-B\).
+
+At \(p\ge5\) the integer \(L_p\) is odd and hence nonzero. For even \(B\) one root
+vanishes modulo two. For even \(A\) the roots coincide at a unit
+modulo two and the sum of \(p\) equal terms is a unit. For odd
+\(A,B\) the two roots reduce to the two primitive cube roots, and
+\(3\nmid p\). For the odd primes use
+\[
+ 2^{p-1}L_p=\sum_{r=0}^{m}\binom{p}{2r+1} A^{m-r}M^r .
+\]
+An odd prime dividing both \(M\) and \(L_p\) divides \(pA^m\)
+and is coprime to \(A\). Conversely the sum reduces modulo \(p\)
+to \(M^m\). When \(p\mid M\) its first term has valuation one and
+all other terms are divisible by \(p^2\). This gives the asserted
+criterion by \eqref{eq:lehmer}
+(\lean{LSE.traceSupport_eq_iff_oddLehmer_natAbs}).
+\end{proof}

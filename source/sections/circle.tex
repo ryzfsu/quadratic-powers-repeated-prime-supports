@@ -1,0 +1,119 @@
+\section{Nonreal roots of square norm}\label{sec:circle}
+
+If \(t=0\), then \(\alpha=-\beta\) and \(\alpha/\beta=-1\). Thus \(t\ne0\).
+The invariant \(w_1=t^2/e\) is a rational square exactly when \(e\)
+is a rational square. Indeed, \(w_1=y^2\) gives \(e=(t/y)^2\), and
+\(e=r^2\) gives \(y=|t/r|\). Now suppose \(t^2<4e\) and take
+the positive rational root \(y\). Then \(y<2\), and
+\(y=1\) would give \(x=-1\), so \(z\) would have order three
+(\lean{LSE.square_invariant_iff_square_norm}, \lean{LSE.circular_coordinates}).
+
+Fix \(g\ge1\), and set \(\rho=|C_g(y)|=u/v\) in lowest terms, \(v>0\).
+The identity \(C_g(y^2-2)=C_g(y)^2-2\) gives
+\[
+ w_g=\frac{A_g}{B_g}=\rho^2,\qquad A_g=u^2,\quad B_g=v^2 .
+\]
+Here \(B_g>0\) in the signed-denominator convention.
+Writing \(y=2\cos\theta\) gives \(C_g(y)=2\cos(g\theta)\).
+The initial denominator \(v_1=\operatorname{den}(y)\) is at least two,
+since \(0<y<2\) and \(y\ne1\). For \(y=u_1/v_1\),
+the recurrence gives \(v_1^g C_g(y)\equiv u_1^g\bmod v_1\) for
+\(g\ge1\). Thus \(v=v_1^g\), \(0<u<2v\), and \(u\ne v\)
+(\lean{LSE.Circle.tracePolynomial_square}, \lean{LSE.tracePolynomial_den}, \lean{LSE.Circle.powered_range}).
+
+Let
+\(K=4v^2-u^2\), and define \(W_0=0,\ W_1=1,\
+W_{n+2}=uW_{n+1}-v^2W_n\). If \(\gamma,\bar\gamma\) are the roots of
+\(Z^2-uZ+v^2\), then \(W_n=(\gamma^n-\bar\gamma^n)/(\gamma-\bar\gamma)\).
+Consequently \(\delta_{gh}=KW_h^2/(4v^{2h})\). Indeed,
+\((\gamma^h+\bar\gamma^h)^2-4v^{2h}=-KW_h^2\), and
+\((\gamma^h+\bar\gamma^h)/v^h=C_h(\rho)\). Since
+\(W_h\equiv u^{h-1}\bmod v\) for \(h\ge1\), only the factor \(4\)
+can cancel from the numerator
+(\lean{LSE.Circle.traceSupport_at}, \lean{LSE.traceSupport_mul}).
+
+Apply Lemma~\ref{lem:steps} with \(A=u^2,\ B=v^2\). Doubling requires
+\(u^2\in\{1,2,4\}\), so \(D_{2g}=D_g\) exactly when \(u=1\) or \(2\).
+For tripling the test concerns \(|u^2-v^2|\). If \(u,v\) are both odd,
+this difference is divisible by \(8\) and fails the test. In opposite
+parity its factors \(|u-v|\) and \(u+v\) are coprime odd integers.
+Their product is a power of three exactly when the smaller is one
+and the larger is a power of three.
+Thus \(D_{3g}=D_g\) exactly when \(|u-v|=1\) and \(u+v=3^\ell\)
+with \(\ell\ge1\) (\lean{LSE.Circle.stays_twice}, \lean{LSE.Circle.stays_thrice}).
+
+The half-trace in Table~\ref{tab:tests} is \(s_g=u/(2v)\).
+Write \((1-s_g)/(1+s_g)=(2v-u)/(2v+u)=c/d\) in lowest terms.
+Then \(\delta_g=1-s_g^2=4cd/(c+d)^2\), so the product of the primes in
+\(D_g\) is \(\rad(cd)\). Indeed \(cd\) is coprime to \(c+d\). When
+\(cd\) is odd the factor 4 cancels, and otherwise 2 already divides \(cd\).
+The reduction factor \(f=\gcd(2v-u,2v+u)\) is
+\(1,2,4\), respectively, for \(u\) odd, \(4\mid u\), and
+\(u\equiv2\bmod4\). Thus \(d-c=2u/f\) lies in \(\{1,2\}\) exactly
+when \(u\in\{1,2\}\). Also \(3c\ne d\) since \(u\ne v\), and
+\[
+ \frac{3d-c}{|3c-d|}=\frac{u+v}{|u-v|}.
+\]
+If this ratio equals \(3^\ell\), \(\ell\ge1\), then \(|u-v|\)
+divides \(2\) by coprimality. A difference of two would give
+\(\{u,v\}=\{3^\ell-1,3^\ell+1\}\), both even. Thus the ratio test
+is equivalent to the tripling criterion
+(\lean{LSE.Circle.traceSupport_double_mobius_iff}, \lean{LSE.Circle.traceSupport_triple_mobius_iff}).
+
+Let \(p=2m+1\ge5\) be prime. At \(A_g=u^2,B_g=v^2\), the odd Lehmer term of
+Section~\ref{sec:arithmetic} equals \(W_p\), as follows from the
+recurrence at odd indices. Hence \(D_{pg}=D_g\) forces
+\(|W_p|\in\{1,p\}\) by Lemma~\ref{lem:steps}
+(\lean{LSE.oddLehmer_natAbs_of_traceSupport_eq}).
+Put \(F=W_{m+1}-vW_m\) and \(G=W_{m+1}+vW_m\). Then
+\[
+ FG=W_p,\qquad (2v+u)F^2+(2v-u)G^2=4v^p .
+\]
+The first identity follows by expanding the root formula for \(W_p\).
+In the second, the left side is
+\(4v(W_{m+1}^2-uW_{m+1}W_m+v^2W_m^2)\).
+The parenthesis starts at \(1\) and is multiplied by \(v^2\) at each step
+(\lean{LSE.circleHalfAngleFactors_mul}, \lean{LSE.circleHalfAngleFactors_norm}).
+As \(F,G\) are nonzero integers of absolute value at most \(p\), the
+positive weights give \(v^{p-1}\le p^2\). Now \(3^4>5^2\) and
+\(2^6>7^2\), and \((n+1)^2<2n^2\) for every \(n\ge3\). Only
+\((v,p)=(2,5)\) remains. For \(u=1,3\), the respective values of
+\(W_5=u^4-3u^2v^2+v^4\) are \(5,-11\). In the first case
+\(K=15\) already contains \(5\). In the second, \(K=7\) acquires \(11\).
+Thus a large prime passes exactly at \(p=5,\ \rho=1/2\), equivalently
+\((c,d)=(3,5)\). Since \(v=v_1^g=2\), this forces \(g=1,\ y=1/2\)
+(\lean{LSE.circle_traceSupport_largePrime_iff}, \lean{LSE.tracePolynomial_exceptional_pullback}).
+
+By Lemma~\ref{lem:rank}, \(D_{kg}=D_g\) implies \(D_{hg}=D_g\) for every
+\(h\mid k\) (\lean{LSE.traceSupport_gcd}). If a composite \(k\)
+has a prime divisor \(p\ge5\), the last step of size \(p\) starts at
+\(gk/p>1\), contradicting the preceding paragraph. Every remaining
+composite has a divisor \(4,6\), or \(9\).
+For \(4\), the first doubling gives \(u=1\) or \(2\). The absolute trace at \(2g\)
+has reduced numerator \(|u^2-2v^2|>2\) (for \(u=2\), \(v\ge3\)).
+For \(6\), the two tests require \(u\le2\), \(|u-v|=1\) and
+\(u+v=3^\ell\). Since \(v\ge2\), only \((u,v)=(1,2)\) works.
+At these coordinates the third trace has numerator \(11\), so a subsequent
+doubling fails. For \(9\), set \(u=v+\varepsilon\), \(\varepsilon=\pm1\), as required by the
+first tripling. The third trace has reduced numerator
+\(u'=|u^3-3uv^2|=2v^3-3v-\varepsilon\) and denominator \(v^3\).
+For \(v\ge3\) one has \(u'-v^3>1\). At \(v=2\) the first tripling
+forces \(\varepsilon=-1\), giving \(u'-v^3=3\). Thus a second tripling fails
+(\lean{LSE.Circle.repeat_twice_then_small}, \lean{LSE.Circle.repeat_thrice_then_thrice},
+\lean{LSE.Circle.circle_relative_mobius}).
+
+For \(k=1\) the test \(T(y,g,k)\) holds by definition.
+For any \(i,j\ge1\), put \(g_0=\gcd(i,j)\).
+The equality \(D_{g_0}=D_i\cap D_j\) gives the pairwise criterion
+(\lean{LSE.circular_orbit_eq_iff})
+\[
+ D_i=D_j \quad\Longleftrightarrow\quad T(y,g_0,i/g_0)\ \text{and}\ T(y,g_0,j/g_0).
+\]
+In an occupied fiber its least
+index \(g\) divides every member, by the same gcd identity. Three
+distinct members require either a step with multiplier \(5\) or both small steps at
+\(g\). Each case gives \(u/v=1/2\), hence \(g=1\) and \(y=1/2\).
+Here \(K=15\), and \(2,3,5\) all pass. The support \(\{3,5\}\) occurs
+exactly at \(\{1,2,3,5\}\). Every other fiber, including every other
+fiber at this \(y\), has size at most two
+(\lean{LSE.circular_orbit_multiplicity}, \lean{LSE.circular_orbit_exception_iff}).

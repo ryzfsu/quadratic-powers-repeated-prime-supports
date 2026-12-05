@@ -1,0 +1,144 @@
+\section{Real roots and split pairs}\label{sec:real}
+
+Suppose \(t^2>4e\). For \(w_1=t^2/e=A/B\) we then have \(A>4B\),
+including the case \(B<0\). Let \(z_{\mathbb R}\) be the quotient of
+the real roots of \(X^2-tX+e\). Then \(z_{\mathbb R}+z_{\mathbb R}^{-1}=x\).
+If \(z_{\mathbb R}^j=1\) for some \(j>0\), then
+\(C_j(x)=z_{\mathbb R}^j+z_{\mathbb R}^{-j}=2\), contrary to Section~\ref{sec:arithmetic}.
+Thus the real roots have unequal absolute values. Their powers therefore
+remain distinct and \(A_g>4B_g\) at every positive index \(g\).
+Put \(b=|B|\), \(\xi=A-2B>2b\), and define the homogeneous trace polynomials
+\[
+ H_0(X)=2,\qquad H_1(X)=X,\qquad
+ H_{n+2}(X)=XH_{n+1}(X)-B^2H_n(X).
+\]
+The powering identity gives \(B_g=B^g\) and \(A_g=H_g(\xi)+2B^g\).
+Indeed, \(H_g(\xi)=B^g C_g(\xi/B)\) for the trace polynomial of
+Section~\ref{sec:arithmetic}. Reduction modulo \(B\) gives
+\(A_g\equiv A^g\bmod B\), proving coprimality
+(\lean{LSE.poweredNumerator_eq}, \lean{LSE.poweredNumerator_coprime}).
+
+\begin{lemma}\label{lem:realsteps}
+Let \((E,N)\) be coprime real coordinates with \(E>0\), \(N\ne0\)
+and \(E>4N\). Doubling preserves support
+exactly when \(N<0\) and \(E\in\{1,2,4\}\). A prime \(p\ge5\)
+preserves support exactly when \(p=5\) and \((E,N)=(1,-1)\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:steps} gives \(E\in\{1,2,4\}\) for doubling.
+Since \(E>4N\) and \(N\) is a nonzero integer, this forces \(N<0\)
+(\lean{LSE.positiveReal_support_one_ne_two}, \lean{LSE.negativeReal_support_one_eq_two_iff}).
+
+For the odd steps write \(J_m=L_{2m+1}(E,N)\), \(\omega=|N|\), \(\eta=E-2N\).
+The recurrence \(J_0=1,\ J_1=E-N,\ J_{m+2}=\eta J_{m+1}-\omega^2J_m\)
+gives
+\[
+ J_{m+2}-\omega J_{m+1}=(\eta-2\omega)J_{m+1}+\omega(J_{m+1}-\omega J_m).
+\]
+When \(N>0\), \(J_1-\omega J_0=E-2N\ge3\). Since \(\eta>2\omega\), induction
+gives \(J_m\ge3m+1\). In particular \(J_m>2m+1\) for \(m\ge1\)
+(\lean{LSE.positiveReal_oddLehmer_gt_index}). When \(N=-\omega<0\), the same
+induction starts at \(J_1=E+\omega\ge2\) and
+\(J_2-\omega J_1=E^2+2E\omega\ge3\). It gives \(J_m\ge3m-1>2m+1\) for \(m\ge3\).
+At \(m=2\), \(J_2=E^2+3E\omega+\omega^2\ge5\), with equality exactly at
+\(E=\omega=1\). These inequalities and the prime-step test
+\(\lvert L_p(E,N)\rvert\in\{1,p\}\) prove the assertion
+(\lean{LSE.negativeReal_support_one_eq_largePrime_iff}).
+\end{proof}
+
+\begin{lemma}\label{lem:tripling}
+For \(g>1\) the real coordinates at \(g\) fail the tripling test.
+\end{lemma}
+\begin{proof}
+Write \(\mathcal H=\{3^k,2\cdot3^k:k\ge0\}\).
+For real coordinates \(A_g-B_g>0\), so the tripling test in
+Lemma~\ref{lem:steps} reads \(A_g-B_g\in\mathcal H\)
+(\lean{LSE.positiveReal_support_one_eq_three_iff},
+\lean{LSE.negativeReal_support_one_eq_three_iff}).
+Every positive divisor of an element of \(\mathcal H\) that is prime to
+\(3\) is at most \(2\).
+
+If \(g=2m\), put \((E,N)=(A_m,B_m)\). Doubling gives
+\[
+ A_g-B_g=(E-2N)^2-N^2=(E-N)(E-3N).
+\]
+The factors are positive and cannot both be multiples of \(3\), by
+coprimality. If \(N>0\), the smaller factor is \(E-3N\ge N+1\).
+It can be at most \(2\) only at \((E,N)=(5,1)\). If \(N<0\), the
+smaller factor \(E+|N|\) is at most \(2\) only at \((1,-1)\).
+Both products equal \(8\) (\lean{LSE.no_cubicFactor_two_pullback}).
+
+If \(g=3m\), put \((E,N)=(A_m,B_m)\) and \(\kappa=E-N\). Tripling gives
+\[
+ A_g-B_g=E(E-3N)^2-N^3=\kappa^3-3N\kappa^2+3N^3.
+\]
+Divisibility by \(9\) would first imply \(3\mid \kappa\) and then
+\(3\mid N\), contrary to coprimality. Thus membership in \(\mathcal H\)
+would give \(A_g-B_g\le6\). When \(N>0\) the expression is at least
+\((4N+1)(N+1)^2-N^3>6\). When \(N<0\) it is at least \(4^2+1\)
+(\lean{LSE.nine_not_dvd_cubic_pullback}, \lean{LSE.no_cubicFactor_three_pullback}).
+
+Suppose now \(\gcd(g,6)=1\), so \(g\ge5\). Take \(\xi_0=-B\) and the
+divided difference \(Q_n=(H_n(\xi)-H_n(\xi_0))/(\xi-\xi_0)\).
+It has \(Q_0=0,\ Q_1=1\), and subtraction of the trace recurrences gives
+\[
+ Q_{n+2}=\xi Q_{n+1}-B^2Q_n+H_{n+1}(\xi_0).
+\]
+Hence \(Q_n\) is an integer (\lean{LSE.traceQuotient_identity}).
+The values of \(C_n(-1)\) repeat \(2,-1,-1\). Hence
+\[
+ (A-B)Q_g=H_g(\xi)+B^g=A_g-B_g .
+\]
+
+Work modulo \(3\), where \((A,B)\ne(0,0)\).
+If \(B=0\), the divided difference gives
+\(Q_g=A^{g-1}=1\). Otherwise put \(r=\xi/B\). Homogeneity gives
+\(Q_g=B^{g-1}(C_g(r)-C_g(-1))/(r+1)\), evaluated as a polynomial
+also at \(r=-1\). The prefactor is \(1\). For \(r=0,1\),
+\(C_g(r)=r\) by the periods \(4,6\) of \(C_n(0),C_n(1)\) and
+\(\gcd(g,6)=1\) with \(g\) odd. Since \(C_g(-1)=-1\), the quotient
+equals \(1\). The remaining residue is \(r=-1=2\), where it is
+\(C'_g(2)=g^2=1\bmod 3\). Indeed \(C_n(2)=2\), and differentiating
+the recurrence gives \(C'_{n+2}(2)=2+2C'_{n+1}(2)-C'_n(2)\) with
+initial values \(0,1\). Thus \(3\nmid Q_g\)
+(\lean{LSE.traceQuotient_three_not_dvd}).
+
+It remains to bound \(Q_g\). The trace recurrence and \(\xi>2b\)
+give \(H_{n+1}(\xi)\ge bH_n(\xi)>0\), by induction starting at \(n=0\).
+If \(B>0\), then \(\xi\ge2b+1\) and
+\(H_g(\xi)\ge H_3(\xi)=\xi(\xi^2-3b^2)\ge6\xi>2(A-B)\).
+If \(B=-b<0\), then \(\xi=A+2b\) and \(g\) is odd. In this case
+\[
+ A_g=H_g(\xi)-2b^g\ge b^{g-3}\bigl(H_3(\xi)-2b^3\bigr)
+     =b^{g-3}A(A+3b)^2>2(A+b).
+\]
+For \(B>0\), adding \(B^g\) gives \(A_g-B_g>2(A-B)\).
+For \(B<0\), \(B_g=-b^g\) gives the same inequality.
+Since \((A-B)Q_g=A_g-B_g\) and \(A-B>0\), we obtain \(Q_g>2\).
+Its divisibility into
+\(A_g-B_g\) excludes membership in \(\mathcal H\)
+(\lean{LSE.no_cubicFactor_odd_positive_pullback},
+\lean{LSE.no_cubicFactor_negative_odd_power}).
+\end{proof}
+
+For \(B_g>0\), the inequality \(A_g>4B_g\) excludes the exceptional
+parameters of Lemma~\ref{lem:realsteps}. For \(B_g<0\) and \(g>1\), we have
+\(B=-b<0\) and \(g\ge3\) odd. The same trace bound gives
+\(A_g\ge A(A+3b)^2\ge16\).
+Lemma~\ref{lem:tripling} excludes tripling there as well.
+Thus every support-preserving prime step starts at \(1\). If \(i<j\)
+have equal support, their gcd \(g_0\) lies in the same fiber by
+Section~\ref{sec:arithmetic}. Choose a prime \(p\mid j/g_0\). Since
+\(g_0\mid j/p\mid j\), the step from \(j/p\) to \(j\) preserves support.
+It follows that \(j=p\), \(g_0=1\), and both \(i,j\) belong to the first
+fiber. Applying the tests there proves the real clause of
+Theorem~\ref{thm:main} (\lean{LSE.real_orbit_eq_iff}).
+
+For \(k\ge0\), take \(t=1,\ e=1-3^{k+2}\). The quadratic
+\(T^2-T+e\) has real roots of opposite sign and unequal absolute values.
+Their quotient thus has infinite order.
+Here \(A=1,\ B=e\), so doubling succeeds and \(A-B=3^{k+2}\)
+ensures tripling. Since \(B\le-8\), the step at \(5\) fails.
+The first fiber is exactly \(\{1,2,3\}\), and the increasing
+denominators \(3^{k+2}-1\) give distinct projective parameters
+(\lean{LSE.tripleFiberFamily_fiber}, \lean{LSE.tripleFiberFamily_injective}).

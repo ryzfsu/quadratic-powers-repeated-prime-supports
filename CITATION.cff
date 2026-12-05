@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the paper if you use this work."
+type: software
+title: "Repeated prime supports along powers of quadratic numbers"
+authors:
+  - family-names: Zhang
+    given-names: Ruiyi
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0003-3110-8524"
+version: "1.0.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Repeated prime supports along powers of quadratic numbers"
+  authors:
+    - family-names: Zhang
+      given-names: Ruiyi
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0003-3110-8524"
+  year: 2026

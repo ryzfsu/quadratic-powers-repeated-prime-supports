@@ -1,0 +1,63 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\input{notation}
+\title{Repeated prime supports along powers of quadratic numbers}
+\author{Ruiyi Zhang}
+\address{Independent Researcher, Columbia, Maryland, USA}
+\email{ryzfsu@gmail.com}
+\date{December 5, 2026}
+\subjclass[2020]{Primary 11B39; Secondary 11R11}
+\keywords{Lucas sequence, Lehmer number, prime support, quadratic powers}
+\hypersetup{pdftitle={Repeated prime supports along powers of quadratic numbers},
+ pdfauthor={Ruiyi Zhang},pdfsubject={Lucas and Lehmer sequences},
+ pdfkeywords={Lucas sequence, Lehmer number, prime support, quadratic powers}}
+\begin{document}
+\begin{abstract}
+At each index we consider the primes dividing the reduced numerator of
+the normalized power discriminant of two roots. Suppose the roots have
+rational sum, nonzero rational product and quotient of infinite order.
+For real roots we determine when two indices give the same set of primes.
+When distinct indices have the same set, it is the set at the first index.
+The other possible indices are two, three and five. For nonreal roots
+of positive square norm, each set occurs at most twice, with one
+four-index exception.
+For arbitrary nonreal roots, a bound on the reduced denominator excludes
+prime multipliers at powers of coprime index.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/arithmetic}
+\input{sections/real}
+\input{sections/circle}
+\input{sections/power}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:arithmetic} gives the two identities.
+Section~\ref{sec:real} proves clause (1) when \(t^2>4e\).
+Section~\ref{sec:circle} proves the square criterion and the circular
+classification in clause (2). Section~\ref{sec:power} gives clause (3)
+(\lean{LSE.Classification}, \lean{LSE.repeated_prime_supports}).
+\end{proof}
+\section*{Use of AI tools}
+The author devised the method of proof. Codex (OpenAI, GPT-6 Astra)
+carried out the Lean formalization and numerical checks.
+Antigravity (Google, Gemini 4 Carbon and Gemini 4 Neon) and Claude Code
+(Anthropic, Claude Opus 5.5) provided blind reviews. Claude Code
+(Anthropic, Claude Opus 5.5) checked the proofs and the references. The author checked
+every step of the proof and every reference, and takes full responsibility
+for the content of the paper.
+\section*{Statements and declarations}
+{\raggedright
+\textbf{Competing interests.} The author has no competing interests.\par
+\textbf{Funding.} No funding was received for this work.\par
+\textbf{Data availability.} A Lean~4 formalization of Theorem~\ref{thm:main}
+is available at \url{https://github.com/ryzfsu/quadratic-powers-repeated-prime-supports}
+under the declaration \lean{LSE.repeated_prime_supports}.\par}
+\input{sections/references}
+\end{document}

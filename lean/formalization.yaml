@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Repeated prime supports along powers of quadratic numbers"
+  description: >-
+    Primes dividing the reduced numerator of the normalized discriminant of a
+    quadratic power define its prime support. The formalization classifies equal
+    supports at all pairs of positive indices for real and split inputs, and for
+    circular inputs with a square trace invariant. It also gives an exact
+    even-source prime-step criterion and an explicit height bound for coprime
+    powered prime steps on arbitrary circular inputs.
+  authors: ["Ruiyi Zhang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ruiyi Zhang"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B39", "11R11"]
+
+sources:
+  - title: "Repeated prime supports along powers of quadratic numbers"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    location: "TODO: reserve the Zenodo DOI before the first palomar-branch commit"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Theorem 1.1 concerns the real and split classification, the square-invariant
+    circular classification, and the stated powered prime steps on arbitrary
+    circular inputs. The independent comparator challenge has one deliberate
+    theorem placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LSE.repeated_prime_supports"
+      file: "LSE.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex, Claude Code and Antigravity"
+      tool_setup: >-
+        Codex assisted with the formalization. Claude Code and Antigravity
+        assisted with mathematical derivation and checking.
+
+review:
+  status: "agent-reviewed"
+  notes: "The Lean proof is checked by independent kernel replay."
+
+alignment:
+  namespace: "LSE"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "LSE.repeated_prime_supports"
+      module: "LSE"
+      status: "proved"
