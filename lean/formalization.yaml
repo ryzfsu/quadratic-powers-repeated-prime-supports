@@ -22,7 +22,10 @@ sources:
   - title: "Repeated prime supports along powers of quadratic numbers"
     authors: ["Ruiyi Zhang"]
     type: "paper"
-    location: "TODO: reserve the Zenodo DOI before the first palomar-branch commit"
+    id: "https://doi.org/10.5281/zenodo.24872784"
+    license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24872785"
+    note: "The paper is published on Zenodo; the main result is Theorem 1.1."
     relationship: "formalizes"
     author_endorsement: "participated"
 
