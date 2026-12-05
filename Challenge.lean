@@ -9,10 +9,26 @@ public import Mathlib
 
 /-! # Challenge for Theorem 1.1
 
-For a quadratic pair with nonperiodic ratio, classify repeated prime supports
-of the reduced numerators of its normalized power discriminants in the real,
-split, and square-invariant circular cases. The theorem also treats powered
-prime steps on every circular input.
+Two roots have rational sum `t`, nonzero rational product `e` and a ratio of
+infinite order. `D n` is the set of primes dividing the reduced numerator of
+`1 - V_n^2 / (4 e^n)`, where `V_n` is the `n`-th power sum, and
+`w = t^2 / e = A / B` in lowest terms with `A > 0`.
+
+* Real or split pairs (`t^2 > 4e`): for positive `i, j`, `D i = D j` exactly
+  when `i = j` or both lie in the fiber of index 1, a subset of `{1, 2, 3, 5}`
+  determined by `A` and `B` (2 iff `B < 0` and `A ∈ {1, 2, 4}`; 3 iff `A - B`
+  is `3^l` or `2 * 3^l`; 5 iff `(A, B) = (1, -1)`). The pairs `t = 1`,
+  `e = 1 - 3^(k+2)` have pairwise distinct `w` and first fiber `{1, 2, 3}`.
+* Circular pairs (`t^2 < 4e`) with `w = y^2`, `y` a positive rational: then
+  `y < 2`, `y ≠ 1`; with `g = gcd i j`, `D i = D j` exactly when the relative
+  indices `i / g` and `j / g` both pass the arithmetic test `T y g k`, which can
+  hold only for `k ∈ {1, 2, 3, 5}`. Fibers have at most two members, except the
+  fiber `{1, 2, 3, 5}` of `{3, 5}` at `y = 1/2`.
+* Powered prime steps on every circular pair: with the reduced invariant at `h`
+  equal to `A_h / B_h`, `B_h ≥ 2`, and a prime `p = 2m + 1 ≥ 5`,
+  `D (2hp) = D (2h)` exactly when `p = 5`, `h = 1` and `w ∈ {3/2, 5/2}`; for
+  `q ≥ 3` coprime to `p`, `B_h^m ≥ q p` forces `D (q h p) ≠ D (q h)`, which
+  always holds when `2 ≤ q ≤ 13` and `p ≥ 17`, or `q = 3` and `p ≥ 11`.
 -/
 
 @[expose] public section
