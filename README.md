@@ -4,7 +4,9 @@ Ruiyi Zhang
 
 DOI: [10.5281/zenodo.24872784](https://doi.org/10.5281/zenodo.24872784)
 
-Lean (Palomar): [PALOMAR-2026-12-05-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000093)
+Lean (Palomar): [PALOMAR-2026-12-05-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000093), verified at commit
+[`4c8a14d2e79eb2ac16c74eb9da5c77007b52c767`](https://github.com/ryzfsu/quadratic-powers-repeated-prime-supports/tree/4c8a14d2e79eb2ac16c74eb9da5c77007b52c767) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)
 
 Lean formalization of Theorem 1.1. [Paper](main.pdf) · [LaTeX source](source/) · [Lean package](lean/)
 
